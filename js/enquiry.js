@@ -59,9 +59,9 @@ async function handleFormSubmission(e) {
         };
         
         // Send to API
-        const API_BASE = (location.hostname === 'www.swftagency.com' || location.hostname.endsWith('.vercel.app'))
-            ? 'https://backend-y4oa.onrender.com'
-            : 'http://localhost:3000';
+        const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+            ? 'http://localhost:3000'
+            : '';
         const response = await fetch(`${API_BASE}/api/enquiry`, {
             method: 'POST',
             headers: {
